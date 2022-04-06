@@ -9,23 +9,23 @@ All Loot Crates, be it chests, barrels or Shulker Crates share the same NBT tags
 * `"InventoryDeletionMode"` (string, see below; default: never): Controls when the Crate should delete its inventory (to counter people cluttering the inventory with loot they do not want to take with them - preventing new loot to be generated for new players)
 
 ### Replenish Modes
-* `"never"`: The Crate will never generate new loot after the first time
-* `"game_time"`:
-* `"real_time"`:
-* `"hourly"`:
-* `"daily"`:
-* `"weekly"`:
-* `"monthly"`:
+* `"never"` (default): The Crate will never generate new loot after the first time
+* `"game_time"`: Ingame-Ticks that have to have passed, as specified by `ReplenishTimeTicks`
+* `"real_time"`: Real-Life Milliseconds that have to have passed, as specified by `ReplenishTimeTicks`, measured by the computer clock
+* `"hourly"`: New loot each full new hour
+* `"daily"`: New loot each new day (0:00)
+* `"weekly"`: New loot each new week (Mondays)
+* `"monthly"`: New loot the first day of the month
 
 ### Lock Modes
-* `"none"`:
-* `"require_key"`:
-* `"require_key_relock"`:
-* `"consume_key"`:
-* `"consume_key_relock"`:
+* `"none"` (default): Crate is not locked
+* `"require_key"`: Unlocking the Crate requires a matching Key. The key will not be consumed
+* `"require_key_relock"`:  Unlocking the Crate requires a matching Key. The key will not be consumed. Every time the Crate generates new loot it will require a key again
+* `"consume_key"`:  Unlocking the Crate requires a matching Key. The key will be consumed
+* `"consume_key_relock"`: Unlocking the Crate requires a matching Key. The key will be consumed. Every time the Crate generates new loot it will require a key again
 
 ### Inventory Deletion Modes
-* `"never"`:
-* `"on_open"`:
-* `"when_replenished"`:
+* `"never"` (default): The inventory will never be deleted automatically
+* `"on_open"`: The inventory will always be cleared when the inventory is opened
+* `"when_replenished"`: The inventory will always be cleared when new loot is able to be generated
 
