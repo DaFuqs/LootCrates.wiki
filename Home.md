@@ -1,12 +1,9 @@
-# Loot Crates
-![loot_crates](https://user-images.githubusercontent.com/26429514/134697417-3d8f9cdd-2401-4c0c-9ca2-b2b0d4aacfa2.png)
-
 ## About
 
 LootCrates is a Minecraft mod for the fabric mod loader. The mod adds additional chests and shulker boxes, with a twist.
 The crates are meant to be used by server administrators or modpack makers to distribute loot in structures, add them as drops, or use them as rewards for quests.
 
-The container blocks do not generate naturally in the world and are highly customizable on how they function.
+The container blocks can be configured to generate naturally in the world by replacing chests that use loot tables and are highly customizable on how they function.
 
 ## Example Usages
 - Loot crate at spawn, that generates a start loadout once for each player
@@ -17,8 +14,24 @@ The container blocks do not generate naturally in the world and are highly custo
 - Make keys drop from special mobs or bosses. Players have to farm them to get access to their collected shulker crates
 - Place instant regenerating, locked loot crates at the servers central square to get players to run into each other for socialization or PvP, fighting each other for their keys
 
+## Items and Blocks
+
+### Loot Crate Chests, Barrels and Shulkers
+Chest loot crates cannot be broken or moved. Instead, they can be configured to generate loot over time, once per player, ...! By default, loot barrels behave exactly like chest loot crates.
+
+Shulker crates, like their loot crate counterparts, can generate loot.
+But unlike their unbreakable counterparts they can be broken and picked up.
+They also retain their items and can be used as backpacks.
+
+## Keys
+Crates may be locked, requiring a key with matching rarity to unlock.
+Other than that the keys themselves are rather unspectacular.
+
+## Loot Bundles
+Simple Items that give the player loot from a loot table when used, similar to loot bags.
+
 ## Rarities
-All the loot bundles, crates, shulker crates and keys come in these rarities, each with their own unique look:
+All the crates, keys and loot bundles come in these rarities, each with their own unique look:
 - Common
 - Uncommon
 - Rare
@@ -26,16 +39,4 @@ All the loot bundles, crates, shulker crates and keys come in these rarities, ea
 - Ghastly
 - Blazing
 
-## Keys & Loot Crates
-
-## Keys
-Crates may be locked, requiring a key with matching rarity to unlock.
-Other than that the keys themselves are rather unspectacular.
-
-### Chest Loot Crates & Loot Barrels
-Chest loot crates cannot be broken or moved. Instead, they can be configured to generate loot over time, once per player, ...! By default, loot barrels behave exactly like chest loot crates.
-
-### Shulker Loot Crates
-Shulker crates, like their loot crate counterparts, can generate loot.
-But unlike their unbreakable counterparts they can be broken and picked up.
-They also retain their items and can be used as backpacks.
+![loot_crates](https://user-images.githubusercontent.com/26429514/134697417-3d8f9cdd-2401-4c0c-9ca2-b2b0d4aacfa2.png)
