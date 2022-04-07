@@ -7,40 +7,43 @@ If you do not want to replace containers on worldgen at all turn off the setting
 
 # `LootCratesWorldgenSettings.json5` format
 
-## Crate Rarities
-- `common`
-- `uncommon`
-- `rare`
-- `epic`
-- `ghost`
-- `blaze`
-
-# Examples
-
-## Default Config
+## Entry format
 ```
-[
+{
+	// since the loot table value in this entry is empty this is the default for all loot tables not specified otherwise
 	{
 		"loot_table": "",
 		"entries": [
 			{
+				// will be replaced with a crate of common rarity
+				// possible values: "common", "uncommon", "rare", "epic", "ghost" or "blaze"
 				"crate_rarity": "common",
+				// the crate generates loot once for each player opening it
 				"tracked_per_player": true,
+				// the crate is not locked, no key necessary
+				// other values: "require_key" (player keeps the key) and "consume_key" (key will be destroyed)
+				// "require_key_relock" and "consume_key_relock" (chest will require a key again when it is opened for new loot)
 				"lock_mode": "none",
 				"inventory_deletion_mode": "never",
 				"replenish_mode": "never",
+				// proportional weight for this entry to others in this list
+				// can be omitted and assumed 1
 				"weight": 5
 			},
 			{
+				// a very similar entry to the first one, differing only by crate_rarity and weight
+				// Since this list has a weight of 5+1 = 6, 5/6 generated crates will be of common rarity, 1/6 will be epic
 				"crate_rarity": "epic",
 				"tracked_per_player": true,
 				"lock_mode": "none",
 				"inventory_deletion_mode": "never",
 				"replenish_mode": "never",
 				"weight": 1
-			}
+			},
+			[...]
 		]
 	},
+	// this list specifies the loot table "minecraft:chests/bastion_bridge". All worldgen chests using that loot table will pull values from this entry instead of the default above, making them all blazing crates instead of common/epic ones
 	{
 		"loot_table": "minecraft:chests/bastion_bridge",
 		"entries": [{
@@ -51,105 +54,33 @@ If you do not want to replace containers on worldgen at all turn off the setting
 			"replenish_mode": "never"
 		}]
 	},
-	{
-		"loot_table": "minecraft:chests/bastion_hoglin_stable",
-		"entries": [{
-			"crate_rarity": "blaze",
-			"tracked_per_player": true,
-			"lock_mode": "none",
-			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
-		}]
-	},
-	{
-		"loot_table": "minecraft:chests/bastion_other",
-		"entries": [{
-			"crate_rarity": "blaze",
-			"tracked_per_player": true,
-			"lock_mode": "none",
-			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
-		}]
-	},
-	{
-		"loot_table": "minecraft:chests/bastion_treasure",
-		"entries": [{
-			"crate_rarity": "blaze",
-			"tracked_per_player": true,
-			"lock_mode": "none",
-			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
-		}]
-	},
-	{
-		"loot_table": "minecraft:chests/buried_treasure",
-		"entries": [{
-			"crate_rarity": "rare",
-			"tracked_per_player": true,
-			"lock_mode": "none",
-			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
-		}]
-	},
-	{
-		"loot_table": "minecraft:chests/end_city_treasure",
-		"entries": [{
-			"crate_rarity": "epic",
-			"tracked_per_player": true,
-			"lock_mode": "none",
-			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
-		}]
-	},
-	{
-		"loot_table": "minecraft:chests/simple_dungeon",
-		"entries": [{
-			"crate_rarity": "uncommon",
-			"tracked_per_player": true,
-			"lock_mode": "none",
-			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
-		}]
-	},
-	{
-		"loot_table": "minecraft:chests/stronghold_corridor",
-		"entries": [{
-			"crate_rarity": "uncommon",
-			"tracked_per_player": true,
-			"lock_mode": "none",
-			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
-		}]
-	},
-	{
-		"loot_table": "minecraft:chests/underwater_ruin_big",
-		"entries": [{
-			"crate_rarity": "rare",
-			"tracked_per_player": true,
-			"lock_mode": "none",
-			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
-		}]
-	},
+	// Chests with the loot table "minecraft:chests/underwater_ruin_small" can generate in 3 variants: common, uncommon and epic. The uncommon and epic entries overwrite this loot table with a custom one (like added via data pack), so uncommon and epic chests generate more precious loot. Since the weight entry is not set each of those 3 entries generates equaly often
 	{
 		"loot_table": "minecraft:chests/underwater_ruin_small",
 		"entries": [{
-			"crate_rarity": "rare",
+			"crate_rarity": "common",
+			"tracked_per_player": true,
+			"lock_mode": "none",
+			"inventory_deletion_mode": "never",
+			"replenish_mode": "never"
+		},
+		{
+			"crate_rarity": "uncommon",
+			"loot_table": "my_loot_tables:chests/underwater_ruin_small_uncommon",
+			"tracked_per_player": true,
+			"lock_mode": "none",
+			"inventory_deletion_mode": "never",
+			"replenish_mode": "never"
+		},
+		{
+			"crate_rarity": "epic",
+			"loot_table": "my_loot_tables:chests/underwater_ruin_small_epic",
 			"tracked_per_player": true,
 			"lock_mode": "none",
 			"inventory_deletion_mode": "never",
 			"replenish_mode": "never"
 		}]
 	},
-	{
-		"loot_table": "minecraft:chests/woodland_mansion",
-		"entries": [{
-			"crate_rarity": "ghost",
-			"tracked_per_player": true,
-			"lock_mode": "none",
-			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
-		}]
-	}
-]
+	[...]
+}
 ```
