@@ -1,32 +1,24 @@
 All Loot Crates, be it chests, barrels or Shulker Crates share the same NBT tags.
 
-## Available Item tag data
-Those have to be set under the tag "BlockEntityTag" to have an effect (analog to vanilla items).
-The data is identical between loot and shulker crates.
+## Available Tags
+These are set directly on the block. When using these Tags on a Loot Crate Item those have to be set under the tag "BlockEntityTag" to have an effect (analog to vanilla items). For examples see below
+
 
 Tag                       | NBT Type      | Effect
 ------------------------- | ------------- | ------
-LootTable                 | loot table    | The loot table identifier to be used to fill the crate when it's interacted with
-LootTableSeed             | long          | Seed for generating the loot table. 0 or omitted uses a random seed. Setting a seed means that the generated loot will always be the same
-ReplenishTimeTicks        | long          | When the crate is accessed it will take that many ticks until new loot can be generated. Setting the value to <= 0 results in generating the content just once - at the time of the first opening.
-Locked                    | boolean       | When true a key with matching rarity will be required to unlock the crate and access it's contents
-Trapped                   | boolean       | When true the crate will output a redstone signal when opened, similar to a Trapped Chest
-DoNotConsumeKeyOnUnlock   | boolean       | When true opening a locked crate will not consume the key.
-OncePerPlayer             | boolean       | When true every player can only use the crate once to generate loot. "ReplenishTimeTicks" has to be set to >0.
-RelocksWhenNewLoot        | boolean       | When true and the crate will be locked when new loot is generated. Superseded the "Locked" property, when true
-Inventory                 | list of items | Analog vanilla shulker chests. Defines the items stored in the crate. Can be used to define items that are always present in a crate at first opening. (chest crates can have this set, too. They just don't set it when broken, because they are meant to be unbreakable outside creative)
+`LootTable`                 | loot table    | The loot table identifier to be used to fill the crate when it's interacted with
+`LootTableSeed`             | long          | Seed for generating the loot table. 0 or omitted uses a random seed. Setting a seed means that the generated loot will always be the same
+`TrackedPerPlayer`        | boolean; default: false          | If true all logic - besides the inventory - is ran on a per player basis
+`LockMode`                    | string, see below; default: `none`       | Controls if the Crate should be locked and if it should relock when there is new loot for the player
+`Trapped`                  | boolean; default: `false`       | When true, the Crate will output a Redstone signal when opened, similar to a Trapped Chest
+`ReplenishMode`   | string, see below; default: `never`       | Controls when and how often the Crate should generate new loot
+`ReplenishTimeTicks`             | long; default: `-1`       | Auxiliary data for ReplenishMode to specify the interval between new loot generation
+`InventoryDeletionMode`        | string, see below; default: `never`       |Controls when the Crate should delete its inventory (to counter people cluttering the inventory with loot they do not want to take with them - preventing new loot to be generated for new players)
+`Inventory`                 | list of items | Analog vanilla shulker chests. Defines the items stored in the crate. Can be used to define items that are always present in a crate at first opening. (chest crates can have this set, too. They just don't set it when broken, because they are meant to be unbreakable outside creative)
 
-**Warning:**
+### Warning
 
 Handle some combinations with care. Or do you really want players to have portable containers that generate new loot every minute?
-
-## Properties
-* `"TrackedPerPlayer"` (boolean; default: false): When set all logic - besides the inventory - is ran on a per player basis
-* `"LockMode"` (string, see below; default: none): Controls if the Crate should be locked and if it should relock when there is new loot for the player
-* `"Trapped"` (boolean; default: false): When true, the Crate will output a Redstone signal when opened, similar to a Trapped Chest
-* `"ReplenishMode"` (string, see below; default: never): Controls when and how often the Crate should generate new loot
-* `"ReplenishTimeTicks"` (long; default: -1): Auxiliary data for ReplenishMode to specify the interval between new loot generation
-* `"InventoryDeletionMode"` (string, see below; default: never): Controls when the Crate should delete its inventory (to counter people cluttering the inventory with loot they do not want to take with them - preventing new loot to be generated for new players)
 
 ### Replenish Modes
 * `"never"` (default): The Crate will never generate new loot after the first time
@@ -56,12 +48,11 @@ You can find more examples, like a documented worldgen replacement config file a
 
 ### Give-Command for a Loot Crate
 
-    /give @p lootcrates:rare_chest_loot_crate{BlockEntityTag: {LootTable: "minecraft:chests/bastion_treasure", Locked: 1b, ReplenishTimeTicks: 60L}, display: {Name: '{"text":"Bastion Treasure Crate"}'}} 1
+    /give @p lootcrates:rare_chest_loot_crate{BlockEntityTag:{TrackedPerPlayer:1,LockMode:"NONE",ReplenishMode:"DAILY",InventoryDeletionMode:"WHEN_REPLENISHED",LootTable:"minecraft:chests/village/village_weaponsmith"}, display: {Name: '{"text":"My Crate"}'}}
     
 ### SetBlock-Command for a Loot Crate
 
-    /setblock ~ ~ ~ lootcrates:rare_chest_loot_crate{LootTable: "minecraft:chests/bastion_treasure", Locked: 1b, ReplenishTimeTicks: 60L, CustomName: '{"text":"Bastion Treasure Crate"}'}
-
+    /setblock ~ ~ ~ lootcrates:rare_chest_loot_crate{TrackedPerPlayer:1,LockMode:"NONE",ReplenishMode:"DAILY",InventoryDeletionMode:"WHEN_REPLENISHED",LootTable:"minecraft:chests/village/village_weaponsmith"}
 
 ### Loot table for a Loot Crate
 
@@ -75,7 +66,7 @@ You can find more examples, like a documented worldgen replacement config file a
       "name": "lootcrates:rare_chest_loot_crate",
       "functions": [{
         "function": "set_nbt",
-        "tag": "{BlockEntityTag: {LootTable: \"minecraft:chests/bastion_treasure\", Locked: 1b, ReplenishTimeTicks: 60L}, display: {Name: '{\"text\":\"Bastion Treasure Crate\"}'}}"
+        "tag": "{BlockEntityTag:{TrackedPerPlayer:1,LockMode:\"NONE\",ReplenishMode:\"DAILY\",InventoryDeletionMode:\"WHEN_REPLENISHED\",LootTable:\"minecraft:chests/village/village_weaponsmith\"}, display: {Name: '{\"text\":\"My Crate\"}'}}"
       }]
     }]
   }]
