@@ -39,4 +39,4 @@ All the crates, keys and loot bundles come in these rarities, each with their ow
 - Ghastly
 - Blazing
 
-![loot_crates](https://user-images.githubusercontent.com/26429514/134697417-3d8f9cdd-2401-4c0c-9ca2-b2b0d4aacfa2.png)
+![loot_crates](https://raw.githubusercontent.com/DaFuqs/LootCrates/3.0.0%2B1.19.2/images/overview.png)
