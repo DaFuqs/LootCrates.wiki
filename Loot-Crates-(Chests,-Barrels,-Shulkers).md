@@ -14,7 +14,7 @@ Tag                       | NBT Type      | Effect
 `ReplenishMode`   | string, see below; default: `never`       | Controls when and how often the Crate should generate new loot
 `ReplenishTimeTicks`             | long; default: `-1`       | Auxiliary data for ReplenishMode to specify the interval between new loot generation
 `InventoryDeletionMode`        | string, see below; default: `never`       |Controls when the Crate should delete its inventory (to counter people cluttering the inventory with loot they do not want to take with them - preventing new loot to be generated for new players)
-`Inventory`                 | list of items | Analog vanilla shulker chests. Defines the items stored in the crate. Can be used to define items that are always present in a crate at first opening. (chest crates can have this set, too. They just don't set it when broken, because they are meant to be unbreakable outside creative)
+`Items`     | it's complicated | Analog vanilla shulker chests. Defines the items stored in the crate. Can be used to define items that are always present in a crate at first opening.
 
 ### Warning
 
@@ -50,6 +50,10 @@ You can find more examples, like a documented worldgen replacement config file a
 
     /give @p lootcrates:rare_chest_loot_crate{BlockEntityTag:{TrackedPerPlayer:1,LockMode:"NONE",ReplenishMode:"DAILY",InventoryDeletionMode:"WHEN_REPLENISHED",LootTable:"minecraft:chests/village/village_weaponsmith"}, display: {Name: '{"text":"My Crate"}'}}
     
+### Give-Command for a simple Loot Crate with preset loot
+
+    /give @p lootcrates:blaze_chest_loot_crate{BlockEntityTag: {Items: [{Slot: 4b, id: "minecraft:iron_leggings", Count: 1b, tag: {Damage: 0}}]}}
+
 ### SetBlock-Command for a Loot Crate
 
     /setblock ~ ~ ~ lootcrates:rare_chest_loot_crate{TrackedPerPlayer:1,LockMode:"NONE",ReplenishMode:"DAILY",InventoryDeletionMode:"WHEN_REPLENISHED",LootTable:"minecraft:chests/village/village_weaponsmith"}
