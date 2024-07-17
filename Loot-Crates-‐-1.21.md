@@ -47,16 +47,13 @@ Following examples use a Rare Chest Loot Crate named "Bastion Treasure Crate" co
 You can find more examples, like a documented worldgen replacement config file and demo datapack under [./example_datapacks/](https://github.com/DaFuqs/LootCrates/tree/main/example_datapacks)
 
 ### Give-Command for a Loot Crate
+The example is a loot crate that replenishes every 20 ticks (1 second)
 
-    /give @p lootcrates:rare_chest_loot_crate{BlockEntityTag:{TrackedPerPlayer:1,LockMode:"NONE",ReplenishMode:"DAILY",InventoryDeletionMode:"WHEN_REPLENISHED",LootTable:"minecraft:chests/village/village_weaponsmith"}, display: {Name: '{"text":"My Crate"}'}}
-    
-### Give-Command for a simple Loot Crate with preset loot
-
-    /give @p lootcrates:blaze_chest_loot_crate{BlockEntityTag: {Items: [{Slot: 4b, id: "minecraft:iron_leggings", Count: 1b, tag: {Damage: 0}}]}}
+    /give Player760 lootcrates:common_loot_barrel[lootcrates:loot_crate_loot={loot_table:"minecraft:chests/village/village_weaponsmith",replenish_time_scale:"ticks",replenish_time:20,inventory_deletion_mode:"never"}]
 
 ### SetBlock-Command for a Loot Crate
 
-    /setblock ~ ~ ~ lootcrates:rare_chest_loot_crate{TrackedPerPlayer:1,LockMode:"NONE",ReplenishMode:"DAILY",InventoryDeletionMode:"WHEN_REPLENISHED",LootTable:"minecraft:chests/village/village_weaponsmith"}
+    /setblock ~ ~ ~ lootcrates:common_chest_loot_crate{components: {"lootcrates:loot_crate_loot": {replenish_time_scale: "ticks", replenish_time: 10L, loot_table: "minecraft:chests/village/village_weaponsmith"}, "lootcrates:loot_crate_player_data": {player_data: [{uuid: "00000000000000000000000000000000", replenish_time: 14091L, unlock_time: -1L}]}}}
 
 ### Loot table for a Loot Crate
 
@@ -68,10 +65,20 @@ You can find more examples, like a documented worldgen replacement config file a
     "entries": [{
       "type": "item",
       "name": "lootcrates:rare_chest_loot_crate",
-      "functions": [{
-        "function": "set_nbt",
-        "tag": "{BlockEntityTag:{TrackedPerPlayer:1,LockMode:\"NONE\",ReplenishMode:\"DAILY\",InventoryDeletionMode:\"WHEN_REPLENISHED\",LootTable:\"minecraft:chests/village/village_weaponsmith\"}, display: {Name: '{\"text\":\"My Crate\"}'}}"
-      }]
+      "functions": [
+        {
+          "function": "minecraft:set_components",
+          "components": {
+            "lootcrates:loot_crate_loot": [
+              {
+                "loot_table": "minecraft:chests/village/village_weaponsmith",
+                "replenish_time_scale": "ticks",
+                "replenish_time":20
+              }
+            ]
+          }
+        }
+      ]
     }]
   }]
 }
