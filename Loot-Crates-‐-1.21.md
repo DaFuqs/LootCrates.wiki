@@ -6,14 +6,14 @@ These are set directly on the block. When using these Tags on a Loot Crate Item 
 
 Tag                       | NBT Type      | Effect
 ------------------------- | ------------- | ------
-`LootTable`                 | loot table    | The loot table identifier to be used to fill the crate when it's interacted with
-`LootTableSeed`             | long          | Seed for generating the loot table. 0 or omitted uses a random seed. Setting a seed means that the generated loot will always be the same
-`TrackedPerPlayer`        | boolean; default: false          | If true all logic - besides the inventory - is ran on a per player basis
-`LockMode`                    | string, see below; default: `none`       | Controls if the Crate should be locked and if it should relock when there is new loot for the player
-`Trapped`                  | boolean; default: `false`       | When true, the Crate will output a Redstone signal when opened, similar to a Trapped Chest
-`ReplenishMode`   | string, see below; default: `never`       | Controls when and how often the Crate should generate new loot
-`ReplenishTimeTicks`             | long; default: `-1`       | Auxiliary data for ReplenishMode to specify the interval between new loot generation
-`InventoryDeletionMode`        | string, see below; default: `never`       |Controls when the Crate should delete its inventory (to counter people cluttering the inventory with loot they do not want to take with them - preventing new loot to be generated for new players)
+`loot_table`                 | loot table    | The loot table identifier to be used to fill the crate when it's interacted with
+`seed`             | long          | Seed for generating the loot table. 0 or omitted uses a random seed. Setting a seed means that the generated loot will always be the same
+`tracked_per_player`        | boolean; default: false          | If true all logic - besides the inventory - is ran on a per player basis
+`lock_mode`                    | string, see below; default: `none`       | Controls if the Crate should be locked and if it should relock when there is new loot for the player
+`trapped`                  | boolean; default: `false`       | When true, the Crate will output a Redstone signal when opened, similar to a Trapped Chest
+`replenish_time_scale`   | string, see below; default: `never`       | Controls when and how often the Crate should generate new loot
+`replenish_time`             | long; default: `-1`       | Auxiliary data for ReplenishMode to specify the interval between new loot generation
+`inventory_deletion_mode`        | string, see below; default: `never`       |Controls when the Crate should delete its inventory (to counter people cluttering the inventory with loot they do not want to take with them - preventing new loot to be generated for new players)
 `Items`     | it's complicated | Analog vanilla shulker chests. Defines the items stored in the crate. Can be used to define items that are always present in a crate at first opening.
 
 ### Warning
@@ -22,15 +22,15 @@ Handle some combinations with care. Or do you really want players to have portab
 
 ### Replenish Modes
 * `"never"` (default): The Crate will never generate new loot after the first time
-* `"game_time"`: Ingame-Ticks that have to have passed, as specified by `ReplenishTimeTicks`
-* `"real_time"`: Real-Life Milliseconds that have to have passed, as specified by `ReplenishTimeTicks`, measured by the computer clock
-* `"hourly"`: New loot each full new hour
-* `"daily"`: New loot each new day (0:00)
-* `"weekly"`: New loot each new week (Mondays)
-* `"monthly"`: New loot the first day of the month
+* `"ticks"`: Ingame ticks that have to have passed, as specified by `replenish_time`
+* `"seconds"`: Real-life milliseconds that have to have passed, as specified by `replenish_time`, measured by the computer clock
+* `"hours"`: New loot each full new hour
+* `"days"`: New loot each new day (0:00)
+* `"weeks"`: New loot each new week (Mondays)
+* `"months"`: New loot the first day of the month
 
 ### Lock Modes
-* `"none"` (default): Crate is not locked
+* `"lot_locked"` (default): Crate is not locked
 * `"require_key"`: Unlocking the Crate requires a matching Key. The key will not be consumed
 * `"require_key_relock"`:  Unlocking the Crate requires a matching Key. The key will not be consumed. Every time the Crate generates new loot it will require a key again
 * `"consume_key"`:  Unlocking the Crate requires a matching Key. The key will be consumed
