@@ -1,10 +1,9 @@
-All Loot Crates, be it chests, barrels or Shulker Crates share the same NBT tags.
+All Loot Crates, be it chests, barrels or Shulker Crates share the same component: `lootcrates:loot_crate_loot`.
+For examples see below.
 
-## Available Tags
-These are set directly on the block. When using these Tags on a Loot Crate Item those have to be set under the tag "BlockEntityTag" to have an effect (analog to vanilla items). For examples see below
+## The `lootcrates:loot_crate_loot` Component Properties
 
-
-Tag                       | NBT Type      | Effect
+Key                       | Type      | Effect
 ------------------------- | ------------- | ------
 `loot_table`                 | loot table    | The loot table identifier to be used to fill the crate when it's interacted with
 `seed`             | long          | Seed for generating the loot table. 0 or omitted uses a random seed. Setting a seed means that the generated loot will always be the same
@@ -49,7 +48,7 @@ You can find more examples, like a documented worldgen replacement config file a
 ### Give-Command for a Loot Crate
 The example is a loot crate that replenishes every 20 ticks (1 second)
 
-    /give Player760 lootcrates:common_loot_barrel[lootcrates:loot_crate_loot={loot_table:"minecraft:chests/village/village_weaponsmith",replenish_time_scale:"ticks",replenish_time:20,inventory_deletion_mode:"never"}]
+    /give @p lootcrates:common_loot_barrel[lootcrates:loot_crate_loot={loot_table:"minecraft:chests/village/village_weaponsmith",replenish_time_scale:"ticks",replenish_time:20,inventory_deletion_mode:"never"}]
 
 ### SetBlock-Command for a Loot Crate
 
