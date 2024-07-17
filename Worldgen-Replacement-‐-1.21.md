@@ -17,15 +17,15 @@ If you do not want to replace containers on worldgen at all turn off the setting
 			{
 				// will be replaced with a crate of common rarity
 				// possible values: "common", "uncommon", "rare", "epic", "ghost" or "blaze"
-				"crate_rarity": "common",
+				"crate_variant": "common",
 				// the crate generates loot once for each player opening it
 				"tracked_per_player": true,
 				// the crate is not locked, no key necessary
 				// other values: "require_key" (player keeps the key) and "consume_key" (key will be destroyed)
 				// "require_key_relock" and "consume_key_relock" (chest will require a key again when it is opened for new loot)
-				"lock_mode": "none",
+				"lock_mode": "lot_locked",
 				"inventory_deletion_mode": "never",
-				"replenish_mode": "never",
+				"replenish_time_scale": "never",
 				// proportional weight for this entry to others in this list
 				// can be omitted and assumed 1
 				"weight": 5
@@ -33,11 +33,11 @@ If you do not want to replace containers on worldgen at all turn off the setting
 			{
 				// a very similar entry to the first one, differing only by crate_rarity and weight
 				// Since this list has a weight of 5+1 = 6, 5/6 generated crates will be of common rarity, 1/6 will be epic
-				"crate_rarity": "epic",
+				"crate_variant": "epic",
 				"tracked_per_player": true,
-				"lock_mode": "none",
+				"lock_mode": "lot_locked",
 				"inventory_deletion_mode": "never",
-				"replenish_mode": "never",
+				"replenish_time_scale": "never",
 				"weight": 1
 			},
 			[...]
@@ -47,38 +47,38 @@ If you do not want to replace containers on worldgen at all turn off the setting
 	{
 		"loot_table": "minecraft:chests/bastion_bridge",
 		"entries": [{
-			"crate_rarity": "blaze",
+			"crate_variant": "blaze",
 			"tracked_per_player": true,
-			"lock_mode": "none",
+			"lock_mode": "lot_locked",
 			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
+			"replenish_time_scale": "never"
 		}]
 	},
 	// Chests with the loot table "minecraft:chests/underwater_ruin_small" can generate in 3 variants: common, uncommon and epic. The uncommon and epic entries overwrite this loot table with a custom one (like added via data pack), so uncommon and epic chests generate more precious loot. Since the weight entry is not set each of those 3 entries generates equaly often
 	{
 		"loot_table": "minecraft:chests/underwater_ruin_small",
 		"entries": [{
-			"crate_rarity": "common",
+			"crate_variant": "common",
 			"tracked_per_player": true,
-			"lock_mode": "none",
+			"lock_mode": "lot_locked",
 			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
+			"replenish_time_scale": "never"
 		},
 		{
-			"crate_rarity": "uncommon",
+			"crate_variant": "uncommon",
 			"loot_table": "my_loot_tables:chests/underwater_ruin_small_uncommon",
 			"tracked_per_player": true,
-			"lock_mode": "none",
+			"lock_mode": "lot_locked",
 			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
+			"replenish_time_scale": "never"
 		},
 		{
-			"crate_rarity": "epic",
+			"crate_variant": "epic",
 			"loot_table": "my_loot_tables:chests/underwater_ruin_small_epic",
 			"tracked_per_player": true,
-			"lock_mode": "none",
+			"lock_mode": "lot_locked",
 			"inventory_deletion_mode": "never",
-			"replenish_mode": "never"
+			"replenish_time_scale": "never"
 		}]
 	},
 	[...]
