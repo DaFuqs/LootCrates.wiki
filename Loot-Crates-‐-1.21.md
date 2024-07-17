@@ -1,7 +1,7 @@
 All Loot Crates, be it chests, barrels or Shulker Crates share the same component: `lootcrates:loot_crate_loot`.
 For examples see below.
 
-## The `lootcrates:loot_crate_loot` Component Properties
+## `lootcrates:loot_crate_loot` Component Properties
 
 Key                       | Type      | Effect
 ------------------------- | ------------- | ------
